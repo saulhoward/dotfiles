@@ -110,6 +110,12 @@ in
     };
 
     environment.etc.dotfiles.source = src;
+    # NixOS links only some of share/ into profiles; plugins.zsh and direnvrc look here
+    environment.pathsToLink = [
+      "/share/zsh-autosuggestions"
+      "/share/zsh-syntax-highlighting"
+      "/share/nix-direnv"
+    ];
 
     users.users = lib.mapAttrs (_: u: {
       shell = pkgs.zsh;
