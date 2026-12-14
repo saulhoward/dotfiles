@@ -7,7 +7,8 @@
 # Each user gets zsh as their shell, the tools in packages.nix for their
 # profile, and links in ~ to the config (what stow does on a Mac). The links
 # point into /etc/dotfiles, so they stay put across deploys and a deploy
-# updates the config. Packages come from the host's nixpkgs, not this flake's.
+# updates the config. Packages come from the host's nixpkgs, not this flake's;
+# the host must allow the unfree claude-code (nixpkgs.config.allowUnfreePredicate).
 #
 # Linked: zsh, vim, nvim (plugins download on first start), and for "server"
 # direnv. Not linked: ghostty, zed, codex, pi, obsidian (desktop apps, or

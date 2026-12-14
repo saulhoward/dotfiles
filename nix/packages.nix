@@ -24,6 +24,9 @@ rec {
     python3 # git cleanup and gcleanup
     lsof # detect active build caches before cleanup
 
+    # ai (nixpkgs' wrapper turns off its self-updater: update with the flake)
+    claude-code
+
     # utils
     tree
   ]

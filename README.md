@@ -79,7 +79,7 @@ dotfiles.users.agent.profile = "agent";  # a coding agent's account (e.g. in a V
 Each user gets zsh as their shell and links in `~` into `/etc/dotfiles`: zsh, vim and nvim,
 plus direnv for `server`. `~/.config/zsh/local.zsh` stays free for that machine. Tools come
 in sets in `nix/packages.nix`: `base` (what the config needs: nvim, fzf, ripgrep, zsh
-plugins, Ghostty's terminfo), `dev` (language servers, tree-sitter and a C compiler,
+plugins, Ghostty's terminfo; and Claude Code), `dev` (language servers, tree-sitter and a C compiler,
 go, node, uv, zig), `server` (base and dev, plus direnv, lazygit, difftastic) and
 `workstation` (everything; what `nix profile add ~/dotfiles/nix` installs). The `agent`
 profile gets only `base`: nvim works without the rest, using its bundled parsers and

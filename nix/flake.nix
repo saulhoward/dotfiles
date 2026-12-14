@@ -10,7 +10,7 @@
     let
       systems = [ "aarch64-darwin" "x86_64-darwin" "aarch64-linux" "x86_64-linux" ];
       # unfree packages must be allowed by name
-      unfree = [ "1password-cli" ];
+      unfree = [ "1password-cli" "claude-code" ];
       forAll = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs {
         inherit system;
         config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) unfree;
