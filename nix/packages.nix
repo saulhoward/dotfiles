@@ -1,8 +1,9 @@
-# Command-line tools, in three sets. A Mac gets all of them (flake.nix,
+# Command-line tools, in four sets. A Mac gets all of them (flake.nix,
 # packages.default); a Linux server gets fewer (nixos.nix).
 #   base:        what the zsh and nvim config need; enough for an agent VM
-#   server:      base, plus what a person wants in a shell on a headless box
-#   workstation: everything else: language servers, toolchains, desktop tools
+#   dev:         language servers, treesitter, toolchains
+#   server:      base + dev, plus what a person wants in a shell on a headless box
+#   workstation: everything: server plus desktop and personal tools
 pkgs:
 with pkgs;
 rec {
@@ -29,7 +30,7 @@ rec {
   # so Ghostty works over ssh (macOS already knows xterm-ghostty)
   ++ lib.optional stdenv.hostPlatform.isLinux ghostty.terminfo;
 
-  server = base ++ [
+  server = base ++ dev ++ [
     direnv
     nix-direnv
     difftastic
@@ -37,9 +38,8 @@ rec {
     wget
   ];
 
-  workstation = server ++ [
-    stow
-
+  # coding: language servers, treesitter, toolchains
+  dev = [
     # treesitter parsers are built on first nvim start (needs this and a C compiler)
     tree-sitter
 
@@ -51,18 +51,24 @@ rec {
 
     mergiraf
 
+    # languages (per-project versions: `use flake` in .envrc)
+    go
+    nodejs
+    uv
+    zig
+  ]
+  # macOS has a C compiler already (Xcode command line tools)
+  ++ lib.optional stdenv.hostPlatform.isLinux gcc;
+
+  workstation = server ++ [
+    stow
+
     # ai
     pi-coding-agent
 
     # utils
     _1password-cli
     leaf-markdown-viewer
-
-    # languages (per-project versions: `use flake` in .envrc)
-    go
-    nodejs
-    uv
-    zig
   ]
   # GNU coreutils as g-prefixed commands (gls etc.), leaving macOS's BSD ones alone
   ++ lib.optional stdenv.hostPlatform.isDarwin coreutils-prefixed;

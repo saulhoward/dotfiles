@@ -84,11 +84,11 @@ in
             default = "server";
             description = ''
               server: a person's account. zsh, vim, nvim, direnv; tools for a shell
-              on a headless box (packages.nix `server`).
+              on a headless box, with language servers and toolchains for coding
+              (packages.nix `server`).
               agent: a coding agent's account. zsh, vim, nvim; only the tools the
               config needs (packages.nix `base`); no interactive `rm -i` aliases.
-              Neither gets language servers or toolchains: add them per project
-              or with extraPackages.
+              Add more with extraPackages.
             '';
           };
           extraPackages = lib.mkOption {
