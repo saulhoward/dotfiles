@@ -13,7 +13,7 @@ and config is symlinked into `~` with [GNU Stow](https://www.gnu.org/software/st
 | `zed`     | Zed editor config                                                 |
 | `codex`   | Codex global instructions (`~/.codex/AGENTS.md`)                  |
 | `pi`      | Pi preferences and package list (`~/.pi/agent/settings.json`)    |
-| `nix/`    | not a stow package: the flake listing every tool to install       |
+| `nix/`    | not a stow package: the flake with every tool, and a NixOS module |
 | `obsidian/` | not a stow package: Obsidian's vimrc, symlinked into the vault  |
 
 ## Setup
@@ -59,6 +59,35 @@ and config is symlinked into `~` with [GNU Stow](https://www.gnu.org/software/st
 
 Over ssh on a machine you don't want to set up, copying `~/.vimrc` on its own is enough
 (add `~/.vim/prose.vimrc` for the markdown wrapping settings).
+
+### NixOS servers
+
+On NixOS the flake's module does the work of stow and `nix profile`: it installs the tools
+and links the config for each user named. In the server's flake:
+
+```nix
+inputs.dotfiles = {
+  url = "github:saulhoward/dotfiles?dir=nix";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+# in the host config
+imports = [ inputs.dotfiles.nixosModules.default ];
+dotfiles.users.saul.profile = "server";  # a person's account
+dotfiles.users.agent.profile = "agent";  # a coding agent's account (e.g. in a VM)
+```
+
+Each user gets zsh as their shell and links in `~` into `/etc/dotfiles`: zsh, vim and nvim,
+plus direnv for `server`. `~/.config/zsh/local.zsh` stays free for that machine. Tools come
+in three sets in `nix/packages.nix`: `base` (what the config needs: nvim, fzf, ripgrep, zsh
+plugins, Ghostty's terminfo), `server` (adds direnv, lazygit, difftastic) and `workstation`
+(everything; what `nix profile add ~/dotfiles/nix` installs). Servers get no language
+servers, toolchains, tree-sitter CLI or desktop config (ghostty, zed, codex, pi): nvim works
+without them, using its bundled parsers and starting no LSP. Add any with
+`dotfiles.users.<name>.extraPackages`. The `agent` profile also drops the `cp`/`mv`/`rm -i`
+aliases, which an agent's non-interactive shell can't answer.
+
+On another Linux box, `nix profile add ~/dotfiles/nix#server` and
+`stow zsh vim nvim direnv` gives the same.
 
 ### Obsidian
 

@@ -5,6 +5,7 @@ function () {
   for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
     for dir in \
         $HOME/.nix-profile/share/$plugin \
+        /etc/profiles/per-user/$USER/share/$plugin \
         /run/current-system/sw/share/$plugin \
         $HOMEBREW_PREFIX/share/$plugin \
         /usr/share/zsh/plugins/$plugin \
